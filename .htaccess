@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://fysikotherapeia.gr%{REQUEST_URI} [L,R=301]
+
+# Remove www
+RewriteCond %{HTTP_HOST} ^www\.fysikotherapeia\.gr$ [NC]
+RewriteRule ^(.*)$ https://fysikotherapeia.gr/$1 [L,R=301]
+
+# Redirect index.html to /
+RewriteCond %{THE_REQUEST} \s/index\.html [NC]
+RewriteRule ^index\.html$ https://fysikotherapeia.gr/ [L,R=301]
